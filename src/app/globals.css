@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAF7F2;
+  --foreground: #1A1816;
+  --card-bg: #FFFFFF;
+  --card-border: #E8E2D8;
+  --card-hover-border: #D0C6B8;
+  --brand-gold: #D97706;
+  --brand-yellow: #F59E0B;
+  --brand-dark: #1C1917;
+  --text-muted: #57534E;
+  --text-dim: #78716C;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbars in Warm Cream */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8D0C5;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #BFB5A7;
+}
+
+/* Marquee Animation for Live Ticker */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Card warm cream shadows */
+.cream-card {
+  background: #FFFFFF;
+  border: 1px solid #E8E2D8;
+  box-shadow: 0 2px 8px -2px rgba(28, 25, 23, 0.05), 0 1px 4px -1px rgba(28, 25, 23, 0.03);
+}
+
+.cream-card:hover {
+  border-color: #D0C6B8;
+  box-shadow: 0 8px 20px -4px rgba(28, 25, 23, 0.08), 0 2px 6px -1px rgba(28, 25, 23, 0.04);
+}
+
+.glow-gold-cream {
+  border-color: #F59E0B;
+  box-shadow: 0 4px 20px -2px rgba(245, 158, 11, 0.25), 0 2px 8px -1px rgba(245, 158, 11, 0.15);
+}
