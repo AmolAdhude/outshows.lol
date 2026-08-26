@@ -287,7 +287,7 @@ function MainContent() {
       {/* Footer */}
       <footer className="mt-16 border-t border-[#E8E2D8] bg-[#F4EFE6] py-8 text-center text-xs text-stone-500">
         <div className="mx-auto max-w-7xl px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="flex h-5 items-center justify-center rounded-md bg-amber-400 px-1.5 font-black text-stone-950 text-[11px]">
               OUTSHOWS.LOL
             </span>
@@ -295,8 +295,20 @@ function MainContent() {
             <span>Real-time Pay-to-Rank Attention Market for Movies & TV Shows</span>
           </div>
 
-          <div className="flex items-center gap-4 text-stone-600 font-semibold">
+          <div className="flex flex-wrap items-center gap-4 text-stone-600 font-semibold">
             <span>Starting from $1 • Polar.sh Verified & Global Checkout</span>
+            <span className="text-stone-300 hidden sm:inline">•</span>
+            <a
+              href="https://www.linkedin.com/in/amoladhude-/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-stone-800 border border-[#DCD4C7] hover:border-amber-500 hover:text-amber-700 transition-colors shadow-xs"
+            >
+              <svg className="h-3.5 w-3.5 fill-[#0A66C2]" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+              <span>Developed by <strong className="font-extrabold text-stone-900">Amol Adhude</strong></span>
+            </a>
           </div>
         </div>
       </footer>
