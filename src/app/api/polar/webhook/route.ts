@@ -22,8 +22,8 @@ export async function POST(request: NextRequest) {
       event = JSON.parse(rawBody);
     }
 
-    // Handle order.created or checkout.updated
-    if (event.type === 'order.created' || event.type === 'checkout.updated') {
+    // Handle order.created, order.paid, or checkout.updated
+    if (event.type === 'order.created' || event.type === 'order.paid' || event.type === 'checkout.updated') {
       const data = event.data;
       const metadata = data.metadata || (data.checkout && data.checkout.metadata) || {};
 

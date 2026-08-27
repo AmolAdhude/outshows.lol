@@ -50,12 +50,37 @@ export async function POST(request: NextRequest) {
           metadata.message = message.trim();
         }
 
-        const checkout = await polar.checkouts.create({
-          products: [polarProductId],
-          successUrl: `${baseUrl}/?bid_success=true&show_id=${show.id}&amount=${amount}&provider=polar&checkout_id={CHECKOUT_ID}`,
-          returnUrl: baseUrl,
-          metadata,
-        });
+        const amountInCents = Math.round(Number(amount) * 100);
+
+        let checkout;
+        // Attempt 1: Using `amount` (standard for Pay-What-You-Want / Custom price products)
+        try {
+          checkout = await polar.checkouts.create({
+            products: [polarProductId],
+            amount: amountInCents,
+            successUrl: `${baseUrl}/?bid_success=true&show_id=${show.id}&amount=${amount}&provider=polar&checkout_id={CHECKOUT_ID}`,
+            returnUrl: baseUrl,
+            metadata,
+          });
+        } catch (err1: any) {
+          // Attempt 2: If the product in Polar is configured with Fixed Price, override with ad-hoc price
+          console.warn('Retrying Polar Checkout with ad-hoc price override:', err1?.message || err1);
+          checkout = await polar.checkouts.create({
+            products: [polarProductId],
+            prices: {
+              [polarProductId]: [
+                {
+                  amountType: 'fixed',
+                  priceAmount: amountInCents,
+                  priceCurrency: 'usd',
+                },
+              ],
+            },
+            successUrl: `${baseUrl}/?bid_success=true&show_id=${show.id}&amount=${amount}&provider=polar&checkout_id={CHECKOUT_ID}`,
+            returnUrl: baseUrl,
+            metadata,
+          });
+        }
 
         if (checkout && checkout.url) {
           return NextResponse.json({
